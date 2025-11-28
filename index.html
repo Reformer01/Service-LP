@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garden of Growth</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --transition-duration: 0.5s;
+        }
+        
+        body {
+            margin: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: background-color var(--transition-duration);
+            background-color: #0A0A0A;
+            color: white;
+        }
+
+        .dark-mode {
+            background-color: #0A0A0A;
+            color: white;
+        }
+
+        .light-mode {
+            color: white;
+        }
+
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            padding-bottom: 120px;
+        }
+
+        .background-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity var(--transition-duration);
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 800px;
+            margin-top: -40px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            margin-left: 10px;
+        }
+
+        .logo img {
+            height: 32px;
+            width: auto;
+        }
+
+        .header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 28px 16px;
+            z-index: 10;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            flex-grow: 1;
+            justify-content: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+            margin: 0 auto;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            margin-right: 10px;
+            gap: 20px;
+        }
+
+        .nav-right .primary-button {
+    color: black;
+}
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        h1 {
+            font-size: 64px;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .ai-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 40px;
+        }
+
+        .ai-icon {
+            display: flex;
+            align-items: center;
+        }
+        
+        .ai-icon img {
+            width: 16px;
+            height: 16px;
+        }
+        .button-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.button-icon img {
+    width: 16px;
+    height: 16px;
+}
+
+
+        .animated-text {
+            font-size: 18px;
+            height: auto;
+            overflow: hidden;
+            position: relative;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 20px;
+        }
+
+        .text-container {
+            animation: scroll 12s infinite;
+            position: relative;
+            height: 80px;
+        }
+
+        .text-item {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 10px;
+            box-sizing: border-box;
+            line-height: 1.4;
+        }
+
+        @keyframes scroll {
+            0%, 20% { transform: translateY(0); }
+            25%, 45% { transform: translateY(-80px); }
+            50%, 70% { transform: translateY(-160px); }
+            75%, 95% { transform: translateY(-240px); }
+            100% { transform: translateY(-320px); }
+        }
+
+        .buttons {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-right: 0;
+        }
+
+        .button {
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 15px;
+            white-space: nowrap;
+        }
+
+        .primary-button {
+            background-color: white;
+            color: black;
+            border: none;
+        }
+
+        .primary-button:hover {
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+
+        .secondary-button {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .secondary-button:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #000000;
+            padding: 40px 0;
+            margin-top: 40px;
+        }
+
+        .logos {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logos img {
+            height: 30px;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        .logos img:hover {
+            opacity: 1;
+        }
+
+        .theme-toggle {
+            margin-left: 1rem;
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 1.5rem;
+            z-index: 2;
+        }
+        
+        .theme-toggle img {
+            transition: opacity var(--transition-duration);
+        }
+
+        .theme-toggle {
+    position: relative;
+    width: 24px;
+    height: 24px;
+}
+
+.theme-toggle img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 24px;
+    height: 24px;
+}
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="images/House Night.png" class="background-image dark-mode-image" alt="Night scene">
+        <img src="images/House Day.png" class="background-image light-mode-image" alt="Day scene" style="opacity: 0;">
+        
+        <header class="header">
+            <div class="logo">
+                <img src="logos/green logo.svg" alt="Logo">
+            </div>
+            
+            <nav class="nav">
+                <div class="nav-links">
+                    <a href="#">Solutions</a>
+                    <a href="#">Features</a>
+                    <a href="#">Pricing</a>
+                </div>
+                <div class="nav-right">
+                    <a href="#">Log in</a>
+                    <a href="#" class="button primary-button">Book a Demo</a>
+                    <button class="theme-toggle" onclick="toggleTheme()">
+                        <img src="logos/moon.png" alt="Dark mode" width="24" height="24" class="dark-mode-toggle">
+                        <img src="logos/sun.png" alt="Light mode" width="24" height="24" class="light-mode-toggle" style="opacity: 0; position: absolute;">
+                    </button>
+                </div>
+            </nav>
+        </header>
+
+        <div class="content">
+            <div class="ai-badge">
+                <span class="ai-icon">
+                    <img src="logos/bot.png" alt="AI Icon">
+                </span>
+                Now with AI Meeting Chat
+            </div>
+            <h1>Plant Positivity.<br>Grow Your Inner Garden.</h1>
+            <div class="animated-text">
+                <div class="text-container">
+                    <div class="text-item">Plant habits, gratitude notes, or affirmations — watch your virtual garden bloom with your growth.</div>
+                    <div class="text-item">Plant a habit, nurture your dreams.</div>
+                    <div class="text-item">Grow gratitude, blossom into joy.</div>
+                    <div class="text-item">Affirm your worth, bloom with confidence.</div>
+                    <div class="text-item">Tend your mind, watch it flourish.</div>
+                </div>
+            </div>
+            
+            <div class="buttons">
+                <button class="button primary-button">To try</button>
+                <button class="button secondary-button">
+                    <span class="button-icon">
+                        <img src="logos/test.png" alt="Request Icon">
+                        Leave a request
+                    </span>
+                </button>
+                
+            </div>
+            <p class="no-credit">No credit card needed. All data is secure.</p>
+        </div>
+
+        <div class="footer">
+            <div class="logos">
+                <img src="logos/logoipsum-custom-logo (1).svg" alt="Logo 1">
+                <img src="logos/logoipsum-custom-logo (2).svg" alt="Logo 2">
+                <img src="logos/logoipsum-custom-logo (3).svg" alt="Logo 3">
+                <img src="logos/logoipsum-custom-logo (4).svg" alt="Logo 4">
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const darkImage = document.querySelector('.dark-mode-image');
+            const lightImage = document.querySelector('.light-mode-image');
+            const darkToggle = document.querySelector('.dark-mode-toggle');
+            const lightToggle = document.querySelector('.light-mode-toggle');
+            
+            body.classList.toggle('dark-mode');
+            
+            if (body.classList.contains('dark-mode')) {
+                darkImage.style.opacity = '1';
+                lightImage.style.opacity = '0';
+                darkToggle.style.opacity = '1';
+                lightToggle.style.opacity = '0';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                darkImage.style.opacity = '0';
+                lightImage.style.opacity = '1';
+                darkToggle.style.opacity = '0';
+                lightToggle.style.opacity = '1';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        // Check localStorage for theme preference on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) {
+                document.body.classList.add(savedTheme);
+            } else {
+                document.body.classList.add('dark-mode');
+            }
+        });
+    </script>
+</body>
+</html>
